@@ -7,11 +7,12 @@ define('MONTH_INDEX', 2);
 define('YEAR_INDEX', 4);
 define('TUTOR_INDEX', 2);
 define('DIFF_INDEX_TEAMMATE', 2);
-define('ON_CALL_NAME_INDEX', 9);
-define('ON_CALL_PHONE_INDEX', 10);
-define('ON_CALL_EMAIL_INDEX', 11);
-define('COMMENT_INDEX', 8);
-define('BREAD_INDEX', 10);
+define('ON_CALL_NAME_INDEX_START', 9);
+define('ON_CALL_NAME_INDEX_END', 20);
+define('ON_CALL_PHONE_INDEX_SHIFT', 1);
+define('ON_CALL_EMAIL_INDEX_SHIFT', 2);
+// define('COMMENT_INDEX', 8);
+// define('BREAD_INDEX', 10);
 
 class GooglePlanning {
 
@@ -89,11 +90,15 @@ class GooglePlanning {
                     if (@$data[BREAD_INDEX]) {
                         $roamingData[$roamingDate]['bread'] = $data[BREAD_INDEX];
                     }*/
-                    $onCall = array(
-                        'name' => $data[ON_CALL_NAME_INDEX],
-                        'phone' => $data[ON_CALL_PHONE_INDEX],
-                        'email' => $data[ON_CALL_EMAIL_INDEX],
-                    );
+                    for ($col = ON_CALL_NAME_INDEX_START; $col <= ON_CALL_NAME_INDEX_END; $col++) {
+                        if (filter_var($data[$col+ON_CALL_EMAIL_INDEX_SHIFT], FILTER_VALIDATE_EMAIL)) {
+                            $onCall = array(
+                                'name' => $data[$col],
+                                'phone' => $data[$col+ON_CALL_PHONE_INDEX_SHIFT],
+                                'email' => $data[$col+ON_CALL_EMAIL_INDEX_SHIFT],
+                            );
+                        }
+                    }
                     $roamingMonthData[$dateId] = array(
                         'tutor' => $tutor,
                         'teammates' => $teammates,
