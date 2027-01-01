@@ -90,6 +90,7 @@ class GooglePlanning {
                     if (@$data[BREAD_INDEX]) {
                         $roamingData[$roamingDate]['bread'] = $data[BREAD_INDEX];
                     }*/
+                    $onCall = [];
                     for ($col = ON_CALL_NAME_INDEX_START; $col <= ON_CALL_NAME_INDEX_END; $col++) {
                         if (filter_var($data[$col+ON_CALL_EMAIL_INDEX_SHIFT], FILTER_VALIDATE_EMAIL)) {
                             $onCall = array(
